@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gyro Interactive Floating Background</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&family=Caveat:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 300% 300%;
+            animation: dreamyGradient 15s ease infinite;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease-out;
+        }
+        
+        @keyframes dreamyGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Gyro-responsive hearts */
+        .heart {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.8);
+            font-size: clamp(16px, 2vw, 24px);
+            animation: heartFloat 8s linear infinite;
+            pointer-events: none;
+            z-index: 2;
+            will-change: transform;
+            transition: transform 0.5s ease-out;
+        }
+        
+        @keyframes heartFloat {
+            from {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) rotate(45deg) scale(1);
+            }
+            90% {
+                opacity: 1;
+                transform: translateY(-10vh) rotate(405deg) scale(1.2);
+            }
+            to {
+                transform: translateY(-20vh) rotate(450deg) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        /* Gyro-responsive particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particleFloat 10s linear infinite;
+            z-index: 1;
+            will-change: transform;
+            transition: transform 0.4s ease-out;
+        }
+        
+        @keyframes particleFloat {
+            from {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+                transform: translateY(-10vh) rotate(360deg);
+            }
+            to {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Gyro-responsive love messages */
+        .love-message {
+            position: absolute;
+            font-family: 'Caveat', cursive;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(12px, 1.5vw, 16px);
+            animation: floatLove 12s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 3;
+            font-weight: 600;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            will-change: transform;
+            transition: transform 0.6s ease-out;
+        }
+        
+        @keyframes floatLove {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg); 
+                opacity: 0.7; 
+            }
+            50% { 
+                transform: translateY(-20px) rotate(5deg); 
+                opacity: 1; 
+            }
+        }
+        
+        /* Gyro-responsive sparkles */
+        .sparkle {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: clamp(10px, 1.2vw, 16px);
+            animation: sparkleFloat 6s linear infinite;
+            pointer-events: none;
+            z-index: 4;
+            will-change: transform;
+            transition: transform 0.3s ease-out;
+        }
+        
+        @keyframes sparkleFloat {
+            from {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            20%, 80% {
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-20vh) rotate(180deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Gyro-responsive container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            transition: transform 0.5s ease-out;
+        }
+        
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(20px);
+            margin-top: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.4s ease-out;
+        }
+        
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff6b9d, #667eea, #f093fb);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: titleShift 8s ease infinite;
+        }
+        
+        @keyframes titleShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        
+        .gyro-status {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #2c3e50;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .gyro-instructions {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 25px;
+            margin-top: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            .main-content { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="gyro-status" id="gyroStatus">
+        📱 Gyro: Not Available
+    </div>
+    
+    <div class="container" id="container">
+        <div class="main-content" id="mainContent">
+            <h1 class="title">Gyro Interactive Background</h1>
+            <p class="subtitle">Tilt your phone to control the floating elements! 🎮</p>
+            <div class="gyro-instructions">
+                📱 Move your phone around to see the magic! Elements will follow your device orientation.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let gyroData = { alpha: 0, beta: 0, gamma: 0 };
+        let isGyroAvailable = false;
+        let floatingElements = [];
+
+        // Gyro status updates
+        const gyroStatus = document.getElementById('gyroStatus');
+        const container = document.getElementById('container');
+        const mainContent = document.getElementById('mainContent');
+
+        // Request permission for iOS 13+
+        function requestGyroPermission() {
+            if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+                DeviceOrientationEvent.requestPermission()
+                    .then(response => {
+                        if (response === 'granted') {
+                            startGyro();
+                        } else {
+                            gyroStatus.textContent = '📱 Gyro: Permission Denied';
+                        }
+                    })
+                    .catch(console.error);
+            } else {
+                startGyro();
+            }
+        }
+
+        // Start gyro monitoring
+        function startGyro() {
+            if (window.DeviceOrientationEvent) {
+                window.addEventListener('deviceorientation', handleOrientation, true);
+                gyroStatus.textContent = '📱 Gyro: Active';
+                isGyroAvailable = true;
+            } else {
+                gyroStatus.textContent = '📱 Gyro: Not Supported';
+            }
+        }
+
+        // Handle device orientation
+        function handleOrientation(event) {
+            gyroData.alpha = event.alpha || 0;  // Z axis (0-360)
+            gyroData.beta = event.beta || 0;    // X axis (-180 to 180)
+            gyroData.gamma = event.gamma || 0;  // Y axis (-90 to 90)
+
+            updateElementsWithGyro();
+        }
+
+        // Update elements based on gyro data
+        function updateElementsWithGyro() {
+            if (!isGyroAvailable) return;
+
+            // Normalize gyro values
+            const tiltX = Math.max(-30, Math.min(30, gyroData.gamma)); // -30 to 30
+            const tiltY = Math.max(-30, Math.min(30, gyroData.beta - 90)); // -30 to 30
+            const rotation = gyroData.alpha / 10; // 0 to 36
+
+            // Update background gradient position
+            document.body.style.backgroundPosition = 
+                `${50 + tiltX}% ${50 + tiltY}%`;
+
+            // Update container position
+            container.style.transform = 
+                `translateX(${tiltX * 0.5}px) translateY(${tiltY * 0.5}px) rotateZ(${rotation * 0.2}deg)`;
+
+            // Update main content
+            mainContent.style.transform = 
+                `translateX(${-tiltX * 0.3}px) translateY(${-tiltY * 0.3}px) rotateZ(${-rotation * 0.1}deg)`;
+
+            // Update floating elements
+            floatingElements.forEach(element => {
+                if (element && element.parentNode) {
+                    const intensity = element.dataset.intensity || 1;
+                    const offsetX = tiltX * intensity * 0.8;
+                    const offsetY = tiltY * intensity * 0.8;
+                    const rotationOffset = rotation * intensity * 0.5;
+                    
+                    element.style.transform += ` translateX(${offsetX}px) translateY(${offsetY}px) rotateZ(${rotationOffset}deg)`;
+                }
+            });
+        }
+
+        // Optimized floating elements creation with gyro responsiveness
+        function createFloatingElement(className, content, count, animationDuration) {
+            for (let i = 0; i < count; i++) {
+                const element = document.createElement('div');
+                element.className = className;
+                element.innerHTML = content[Math.floor(Math.random() * content.length)];
+                
+                element.style.left = Math.random() * 90 + 5 + '%';
+                element.style.animationDelay = Math.random() * animationDuration + 's';
+                
+                // Add gyro intensity (random for variety)
+                element.dataset.intensity = (Math.random() * 2 + 0.5).toFixed(1);
+                
+                document.body.appendChild(element);
+                floatingElements.push(element);
+                
+                // Auto remove after animation
+                setTimeout(() => {
+                    if (element.parentNode) {
+                        element.remove();
+                        floatingElements = floatingElements.filter(el => el !== element);
+                    }
+                }, (animationDuration + 2) * 1000);
+            }
+        }
+
+        // Create particles with gyro responsiveness
+        function createParticles() {
+            const colors = ['#ff6b9d', '#667eea', '#f093fb'];
+            for (let i = 0; i < 8; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 90 + 5 + '%';
+                particle.style.width = Math.random() * 4 + 3 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                
+                // Add gyro intensity
+                particle.dataset.intensity = (Math.random() * 1.5 + 0.5).toFixed(1);
+                
+                document.body.appendChild(particle);
+                floatingElements.push(particle);
+                
+                // Auto remove
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.remove();
+                        floatingElements = floatingElements.filter(el => el !== particle);
+                    }
+                }, 12000);
+            }
+        }
+
+        // Initialize
+        const hearts = ['💖', '💕', '💗', '❤️', '💜'];
+        const sparkles = ['✨', '⭐', '🌟'];
+        const loveMessages = ['Amazing!', 'Beautiful!', 'Perfect!', 'Wonderful!'];
+
+        // Create initial elements
+        createFloatingElement('heart', hearts, 8, 8);
+        createFloatingElement('sparkle', sparkles, 6, 6);
+        createFloatingElement('love-message', loveMessages, 5, 12);
+        createParticles();
+
+        // Start gyro (with user interaction for iOS)
+        document.addEventListener('click', requestGyroPermission, { once: true });
+        document.addEventListener('touchstart', requestGyroPermission, { once: true });
+
+        // Auto-start for Android
+        setTimeout(startGyro, 1000);
+
+        // Continue creating elements
+        setInterval(() => {
+            createFloatingElement('heart', hearts, 2, 8);
+            createFloatingElement('sparkle', sparkles, 1, 6);
+            
+            if (Math.random() > 0.7) {
+                createParticles();
+            }
+        }, 3000);
+
+        // Cleanup
+        setInterval(() => {
+            if (floatingElements.length > 30) {
+                for (let i = 0; i < 5; i++) {
+                    const element = floatingElements[i];
+                    if (element && element.parentNode) {
+                        element.remove();
+                    }
+                }
+                floatingElements = floatingElements.slice(5);
+            }
+        }, 5000);
+
+        // Mouse fallback for desktop
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            if (!isGyroAvailable) {
+                mouseX = (e.clientX / window.innerWidth - 0.5) * 60;
+                mouseY = (e.clientY / window.innerHeight - 0.5) * 60;
+                
+                container.style.transform = 
+                    `translateX(${mouseX * 0.3}px) translateY(${mouseY * 0.3}px)`;
+                
+                mainContent.style.transform = 
+                    `translateX(${-mouseX * 0.2}px) translateY(${-mouseY * 0.2}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
